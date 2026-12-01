@@ -19,5 +19,12 @@ pathVariables:
         ]
       }
 settings: {}
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("La respuesta contiene profileId", function () {
+          pm.expect(pm.response.text()).to.include("profileId");
+      });
 examples: ./.resources/Retrieve Driver Safety Profile.resources/examples
 order: 4000

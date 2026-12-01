@@ -44,6 +44,13 @@ body:
       "weather": 0,
       "ignoredWarnings": 0
     }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+    language: text/javascript
 settings: {}
 examples: ./.resources/Create Driver Safety Profile.resources/examples
 order: 1000
