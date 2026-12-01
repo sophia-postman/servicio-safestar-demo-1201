@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/display"
+method: GET
+headers:
+  Accept: application/json
+  Content-Type: application/json
+settings: {}
+examples: ./.resources/Get message display upon completed safety checks.resources/examples
+order: 1000

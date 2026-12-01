@@ -80,6 +80,17 @@ def _error(code: str, message: str, details: Any = None, status: int = 400):
 # ---------------------------------------------------------------------------
 # Driver Safety
 # ---------------------------------------------------------------------------
+@app.route("/driver/<driver_id>", methods=["GET"])
+def get_driver_profile(driver_id: str):
+    profile = _driver_profiles.get(driver_id)
+    if profile is None:
+        return _error(
+            "PROFILE_NOT_FOUND",
+            "No safety profile found for the specified driver.",
+            {"driverId": driver_id},
+            404,
+        )
+    return jsonify(profile), 200
 
 @app.route("/driver/<driver_id>", methods=["POST"])
 def create_driver_profile(driver_id: str):
