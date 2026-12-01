@@ -1,0 +1,84 @@
+$kind: http-request
+url: "{{baseUrl}}/vehicle/:id"
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+pathVariables:
+  - key: id
+    value: "1002"
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      }
+body:
+  type: json
+  content: |-
+    {
+      "vin": "1HGCM82633A004352",
+      "tpms": "OK",
+      "tailLights": "OK",
+      "oilPressure": "OK",
+      "sensors": "OK",
+      "defrost": "OK",
+      "airbags": "OK",
+      "battery": "OK",
+      "newCode": true,
+      "activeCodes": [
+        "P0300",
+        "P0420",
+        "P0455",
+        "P0171",
+        "P0128"
+      ]
+    }
+  $type: |-
+    {
+      "type": "object",
+      "properties": {
+        "vin": {
+          "type": "string"
+        },
+        "tpms": {
+          "type": "string"
+        },
+        "tailLights": {
+          "type": "string"
+        },
+        "oilPressure": {
+          "type": "string"
+        },
+        "sensors": {
+          "type": "string"
+        },
+        "defrost": {
+          "type": "string"
+        },
+        "airbags": {
+          "type": "string"
+        },
+        "battery": {
+          "type": "string"
+        },
+        "newCode": {
+          "type": "boolean"
+        },
+        "activeCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+settings: {}
+examples: ./.resources/Create Vehicle Safety Profile.resources/examples
+order: 2000
